@@ -1,22 +1,24 @@
-import { Roboto, Anton} from "next/font/google";
+import { Roboto, Anton } from "next/font/google";
 import "./globals.css";
-import {HeroUIProvider} from "@heroui/react";
+import { HeroUIProvider } from "@heroui/react";
 import NavComponent from "@/components/nav/header";
+import AuthProvider from "@/providers/authProvider";
+  import { ToastContainer, toast } from 'react-toastify';
 
 
 const roboto = Roboto({
-  weight:['400','700'],
-  style:['normal','italic'],
-  subsets:['latin'],
-  display:'swap',
-  variable:'--font-roboto'
+  weight: ['400', '700'],
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-roboto'
 })
 
 const anton = Anton({
-  weight:['400'],
-  subsets:['latin'],
-  display:'swap',
-  variable:'--font-anton'
+  weight: ['400'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-anton'
 })
 
 
@@ -29,12 +31,18 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${roboto.variable} ${anton.variable}`}>
-        <HeroUIProvider>
-          <NavComponent/>
-          <>
-            {children}
-          </>
-        </HeroUIProvider>
+        <AuthProvider>
+
+
+
+          <HeroUIProvider>
+            <NavComponent />
+            <>
+              {children}
+            </>
+            <ToastContainer />
+          </HeroUIProvider>
+        </AuthProvider>
       </body>
     </html>
   );
